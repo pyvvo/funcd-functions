@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/pyvvo/funcd-functions/compare/v0.31.1...v0.32.0) (2026-12-27)
+
+
+### Features
+
+* **frp-bunny:** the App defines the Store that holds its stack's outputs ([#63](https://github.com/pyvvo/funcd-functions/issues/63)) ([3364483](https://github.com/pyvvo/funcd-functions/commit/336448382c666cfe900805bef8da8d362e44b471))
+
 ## [0.31.1](https://github.com/pyvvo/funcd-functions/compare/v0.31.0...v0.31.1) (2026-11-28)
 
 
