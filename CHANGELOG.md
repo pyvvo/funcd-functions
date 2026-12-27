@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.1](https://github.com/pyvvo/funcd-functions/compare/v0.32.0...v0.32.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **frp-bunny:** the stack's contracts name its sensitive output, which funcdctl infra outputs lists ([#65](https://github.com/pyvvo/funcd-functions/issues/65)) ([a156bd0](https://github.com/pyvvo/funcd-functions/commit/a156bd022c45203d71f496092c7fdd3b7b7f330e))
+
 ## [0.32.0](https://github.com/pyvvo/funcd-functions/compare/v0.31.1...v0.32.0) (2026-12-27)
 
 
