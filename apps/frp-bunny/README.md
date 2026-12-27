@@ -105,8 +105,8 @@ the Site `<app>-web`; and the Tunnel `<app>-tunnel`.
    ```
 
    The run applies the plan. The stack turns Ready, `frp-bunny-outputs` gets `pullzone_host` and `FRP_TOKEN`, and the
-   Tunnel's engine restarts with the token and logs in to frps. `funcdctl infra outputs frp-bunny-stack` shows the
-   outputs, `FRP_TOKEN` as `(sensitive)`.
+   Tunnel, which waited for the token, starts its engine and logs in to frps.
+   `funcdctl infra outputs frp-bunny-stack` shows the outputs, `FRP_TOKEN` as `(sensitive)`.
 
 6. Open `https://<name>.b-cdn.net/` in a browser; Magic Containers may take a minute to start frps. The page fetches
    `/api` and shows the hello Function's answer, `hello from frp-bunny, through hello.frp.test`: the Host that

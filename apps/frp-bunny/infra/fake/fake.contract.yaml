@@ -39,6 +39,8 @@ output:
       type: object
       additionalProperties: false
       properties:
+        FRP_TOKEN:
+          type: "null"
         pullzone_host: {}
     plan:
       type: object
