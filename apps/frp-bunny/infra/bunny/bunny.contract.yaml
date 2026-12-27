@@ -1,6 +1,6 @@
 # The stack's runs (pyvvo/funcd-addons infrastack, funcd ADR-0355): the input is the action and the module's variables;
-# the output is its plain outputs under outputs, or a plan run's finding under plan. funcdctl infra push writes the same
-# contract into the bundle it pushes; this copy is for a push by hand.
+# the output is its outputs under outputs, a sensitive one named with no value, or a plan run's finding under plan.
+# funcdctl infra push writes the same contract into the bundle it pushes; this copy is for a push by hand.
 runtime: opentofu1
 input:
   type: object
@@ -41,6 +41,8 @@ output:
       type: object
       additionalProperties: false
       properties:
+        FRP_TOKEN:
+          type: "null"
         pullzone_host: {}
     plan:
       type: object
