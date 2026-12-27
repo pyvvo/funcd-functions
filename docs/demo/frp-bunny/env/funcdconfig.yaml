@@ -1,5 +1,5 @@
 # The demo's funcd config: the keys that apps/frp-bunny/README.md lists, as pyvvo/funcd-addons' live frp-bunny lane
-# runs them, and the admin and developer tokens that env/lanes.yaml writes.
+# runs them, and the admin and developer tokens and the Secrets key that env/lanes.yaml writes.
 apiVersion: funcd.io/v1alpha1
 kind: FuncdConfig
 server:
@@ -21,6 +21,10 @@ server:
 storage:
   mode: file
   dataDir: /var/lib/funcd/data
+kvstore:
+  engine: badger
+secrets:
+  encryptionKeyFile: /etc/funcd/tokens/secrets-key
 auth:
   credentials:
     - tokenFile: /etc/funcd/tokens/admin

@@ -10,8 +10,8 @@ it the same way when the App goes.
 [docs/demo/frp-bunny](../../docs/demo/frp-bunny) records a video of it live on Bunny, from the deploy to the
 destroy, with the demo plugin of pyvvo/funcd-skills.
 
-It needs funcd v0.49.0 or later, with the [features](docs/server-config.md#the-funcd-features) that it builds on, and
-pyvvo/funcd-addons v0.9.0 or later. [Deploy](#deploy) runs it on Bunny.
+It needs funcd v0.59.0 or later, with the [features](docs/server-config.md#the-funcd-features) that it builds on, and
+pyvvo/funcd-addons v0.15.0 or later. [Deploy](#deploy) runs it on Bunny.
 
 ## Parts
 
@@ -42,6 +42,10 @@ the Site `<app>-web`; and the Tunnel `<app>-tunnel`.
   s3gateway:
     enabled: true
     listenAddr: 0.0.0.0:9000
+  kvstore:
+    engine: badger
+  secrets:
+    encryptionKeyFile: /etc/funcd/secrets.key
   addons:
     registries:
       - ghcr.io
@@ -50,8 +54,8 @@ the Site `<app>-web`; and the Tunnel `<app>-tunnel`.
 - The InfraStack and Tunnel Addons, which an admin registers from a pyvvo/funcd-addons release:
 
   ```sh
-  curl -fsSL https://github.com/pyvvo/funcd-addons/releases/download/v0.10.0/infrastack.yaml | funcdctl apply -f -
-  curl -fsSL https://github.com/pyvvo/funcd-addons/releases/download/v0.10.0/tunnel.yaml | funcdctl apply -f -
+  curl -fsSL https://github.com/pyvvo/funcd-addons/releases/download/v0.15.0/infrastack.yaml | funcdctl apply -f -
+  curl -fsSL https://github.com/pyvvo/funcd-addons/releases/download/v0.15.0/tunnel.yaml | funcdctl apply -f -
   ```
 
 - A registry for the App's images, Node.js with npm to build the page, and the InfraStack add-on's plugin,
@@ -63,8 +67,8 @@ the Site `<app>-web`; and the Tunnel `<app>-tunnel`.
 
 1. Set `registry`, `name` and `imageRegistry` in `values/bunny.yaml`, and put that name in place of
    `frp-bunny-example` in `egress.yaml`.
-2. Write the Secrets: put the API key in base64 in `secrets.yaml`, then apply it. The App is named `frp-bunny`, so
-   its outputs Secret is `frp-bunny-outputs`, which the Job `frp-bunny-stack` owns.
+2. Write the Secret `bunny-api`: put the API key in base64 in `secrets.yaml`, then apply it. The App itself defines
+   the Store that gets the stack's outputs, `frp-bunny-outputs`, which only its Job `frp-bunny-stack` writes.
 
    ```sh
    funcdctl apply -f secrets.yaml
@@ -128,8 +132,8 @@ the Site `<app>-web`; and the Tunnel `<app>-tunnel`.
    funcdctl infra approve frp-bunny-stack
    ```
 
-3. The Bucket `frp-bunny-state` keeps the emptied state. Delete it, the Secrets and the EgressPolicies when nothing
-   else uses them.
+3. The Bucket `frp-bunny-state` keeps the emptied state. Delete it, the Secret `bunny-api` and the EgressPolicies when
+   nothing else uses them.
 
 ## Lanes
 

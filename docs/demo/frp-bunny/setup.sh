@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The frp-bunny demo's own setup, after env/up.sh. As an admin would, it registers the InfraStack and Tunnel Addons of
-# pyvvo/funcd-addons, then writes the two Secrets that the App declares; the Bunny API key goes from its file through a
+# pyvvo/funcd-addons, then writes the Secret bunny-api that the App declares; the Bunny API key goes from its file through a
 # pipe, never printed, on a command line or in an environment. In the workspace, it writes values/demo.yaml, names the pull zone in
 # egress.yaml and installs the page's dependencies. The demo's values bypass the stack's approval. It lists Bunny's Magic Containers apps first, which tells
 # teardown.sh that this run reached Bunny. Needs DEMO_BUNNY_KEY_FILE, a file that holds the account's API key, and
@@ -22,7 +22,6 @@ import base64, os
 key = base64.b64encode(open(os.environ["DEMO_BUNNY_KEY_FILE"], "rb").read().strip()).decode()
 print("apiVersion: funcd.io/v1alpha1\nkind: Secret\nmetadata:\n  name: bunny-api\n  namespace: default\n"
       "  resourceGroup: default\nspec:\n  data:\n    BUNNYNET_API_KEY: " + key)' | funcdctl apply -f -
-yq 'select(.metadata.name == "frp-bunny-outputs")' "$app/secrets.yaml" | funcdctl apply -f -
 perl -pi -e "s/frp-bunny-example/$name/" "$app/egress.yaml"
 sed -e "s#^registry: .*#registry: oci-layout://$base/registry#" -e "s#^name: .*#name: $name#" \
   -e "s#^imageRegistry: .*#imageRegistry: $DEMO_BUNNY_REGISTRY#" "$app/values/bunny.yaml" > "$app/values/demo.yaml"
