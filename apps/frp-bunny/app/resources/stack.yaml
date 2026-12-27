@@ -13,6 +13,11 @@ configMaps:
       INFRASTACK_OUTPUTS_SECRET: ${{ app.name + "-outputs" }}
 secrets:
   - name: ${{ app.name + "-outputs" }}
+    type: Store
+    deletion: delete
+    owner:
+      kind: Job
+      name: ${{ app.name + "-stack" }}
     keys:
       - FRP_TOKEN
   - name: ${{ values.bunnySecret }}
